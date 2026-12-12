@@ -26,5 +26,23 @@ func main() {
 		fmt.Println(n, simple, binary)
 	}
 
+
+	fmt.Println(ch1.FoldSteps(16))
+
+	// test the WorstByTrying(list []int) for list of list size 128 و256 و512
+		for _, size := range []int{128, 256, 512} {
+		list := make([]int, size)
+		for i := range list {
+			list[i] = i + 1
+		}
+		fmt.Println("WorstByTrying for size", size, ":", ch1.WorstByTrying(list))
+	}
+
+	fmt.Println(ch1.Digits(10))
+	fmt.Println(ch1.Factorial(4))
+
+	fmt.Println(ch1.BinarySearch1([]int{1, 3,2}, 2))
+
 }
+
 

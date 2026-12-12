@@ -66,3 +66,50 @@ func Compare(list []int, item int) (simple, binary int){
 	binary = CountBinary(list, item)
 	return simple, binary
 }
+
+func FoldSteps(boxes int) (steps int) {
+	current := 1
+	for current < boxes {
+		current *= 2
+		steps++
+	}
+	return steps 
+}
+
+
+func WorstBinary(list []int) (worst int) {
+	for low, high := 0, len(list)-1; low <= high; {
+		mid := (low + high) / 2
+		guess := list[mid]
+		worst++
+		if guess < list[len(list)-1] {
+			low = mid + 1
+		} else {
+			high = mid - 1
+		}
+	}
+	return  worst
+}
+
+func WorstByTrying(list []int) (worst int) {
+	for _, v := range list {
+		steps := CountBinary(list, v)
+		if steps > worst {
+			worst = steps
+		}
+	}
+	return worst
+}
+
+
+func Digits(n int) (steps int) {
+	for ; n > 0; n /= 10 {
+		steps++
+	}
+	return steps
+}
+
+
+
+
+
